@@ -1,8 +1,6 @@
 package controlador;
 
-import modelo.Resultado;
-import modelo.Ruleta;
-import modelo.TipoApuesta;
+import modelo.*;
 
 public class RuletaController
 {
@@ -15,9 +13,22 @@ public class RuletaController
         this.ruleta = ruleta;
         this.sesion = sesion;
     }
-    public Resultado realizarApuesta(TipoApuesta tipo, int monto)
+
+    private ApuestaBase crearApuesta(String tipo, int monto)
     {
-        Resultado resultado = ruleta.apostar(tipo, monto);
+        return switch (tipo)
+        {
+            case "Rojo" -> new ApuestaRojo(monto);
+            case "Negro" -> new ApuestaNegro(monto);
+            case "Impar" -> new ApuestaImpar(monto);
+            case "Par" -> new ApuestaPar(monto);
+            default -> throw new IllegalStateException("Valor desconocido: " + tipo);
+        };
+    }
+    public Resultado realizarApuesta(String tipo, int monto)
+    {
+        ApuestaBase apuesta = crearApuesta(tipo, monto);
+        Resultado resultado = ruleta.apostar(apuesta);
         sesion.getUsuarioActual().agregarResultadoHistorial(resultado); // aqui sesion.getUsuarioActual es como si fuera el usuario en si.
         return resultado;
     }

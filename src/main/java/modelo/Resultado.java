@@ -2,28 +2,27 @@ package modelo;
 
 public class Resultado
 {
-    private final TipoApuesta tipoApuesta;
     private final int numeroRuleta;
     private final boolean esRojo;
     private final boolean acierto;
-    private final int monto;
+    private final ApuestaBase apuesta;
 
-    public Resultado(int numeroRuleta, TipoApuesta tipo, boolean esRojo, boolean acierto, int monto)
+    public Resultado(int numeroRuleta, ApuestaBase apuesta, boolean esRojo, boolean acierto)
     {
         this.numeroRuleta = numeroRuleta;
-        this.tipoApuesta = tipo;
+        this.apuesta = apuesta;
         this.esRojo = esRojo;
         this.acierto = acierto;
-        this.monto = monto;
     }
 
     public int getNumeroRuleta()
     {
         return numeroRuleta;
     }
-    public TipoApuesta getTipo()
+
+    public ApuestaBase getTipoApuesta()
     {
-        return tipoApuesta;
+        return apuesta;
     }
     public boolean getEsRojo()
     {
@@ -40,6 +39,6 @@ public class Resultado
     }
     public int getMonto()
     {
-        return monto;
+        return apuesta.getMontoApostado();
     }
 }

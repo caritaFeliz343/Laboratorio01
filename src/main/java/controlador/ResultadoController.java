@@ -48,7 +48,7 @@ public class ResultadoController
 
     public String getTextoResultado(Resultado resultado)
     {
-        return "Número " + resultado.getNumeroRuleta() + "("+getColor(resultado)+")" + " | Apuesta Tipo " + resultado.getTipo() + " | Monto=$" + resultado.getMonto() + " | " + getVeredicto(resultado);
+        return "Número " + resultado.getNumeroRuleta() + " ("+getColor(resultado)+")" + " | Apuesta " + resultado.getTipoApuesta().getEtiquetaApuesta() + " | Monto=$" + resultado.getMonto() + " | " + getVeredicto(resultado);
     }
 
     public List<String> mostrarHistorialTexto()

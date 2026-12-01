@@ -30,21 +30,16 @@ public class Ruleta {
         int numeroRandom = rng.nextInt(0,NUMERO_MAXIMO_RULETA);
         return numeroRandom;
     }
-    private boolean evaluarResultado(int numero, TipoApuesta tipo)
-    // true si acerto, false si no
+
+    private String obtenerColor(int numero)
     {
         if (numero == 0)
         {
-            return false;
+            return "Verde";
         }
-        return switch (tipo)
-        {
-            case ROJO -> esRojo(numero);
-            case NEGRO -> !esRojo(numero);
-            case PAR -> numero % 2 == 0;
-            case IMPAR -> numero % 2 != 0;
-        };
+        return esRojo(numero) ? "Rojo" : "Negro";
     }
+
     private boolean esRojo(int n)
     {
         boolean boolRetorno = false;
@@ -81,8 +76,9 @@ public class Ruleta {
         return saldo;
     }
 
-    public Resultado apostar(TipoApuesta tipo, int monto)
+    public Resultado apostar(ApuestaBase apuesta)
     {
+        int monto = apuesta.getMontoApostado();
         if (monto < 1)
         {
             throw new IllegalArgumentException("El monto de la apuesta debe ser mayor a 0");
@@ -92,9 +88,9 @@ public class Ruleta {
             throw new IllegalArgumentException("El monto de la apuesta no puede ser mayor al saldo");
         }
         int numeroRuleta = girarRuleta();
-        boolean acierto = evaluarResultado(numeroRuleta, tipo);
+        boolean acierto = apuesta.acierta(numeroRuleta, obtenerColor(numeroRuleta));
         saldo += modificadorGanarPerder(monto, acierto);
-        Resultado resultado = new Resultado(numeroRuleta, tipo, esRojo(numeroRuleta), acierto, monto);
+        Resultado resultado = new Resultado(numeroRuleta, apuesta, esRojo(numeroRuleta), acierto);
         resultados.add(resultado);
         return resultado;
     }
