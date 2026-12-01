@@ -28,7 +28,7 @@ public class RuletaController
     public Resultado realizarApuesta(String tipo, int monto)
     {
         ApuestaBase apuesta = crearApuesta(tipo, monto);
-        Resultado resultado = ruleta.apostar(apuesta);
+        Resultado resultado = ruleta.jugar(apuesta);
         sesion.getUsuarioActual().agregarResultadoHistorial(resultado); // aqui sesion.getUsuarioActual es como si fuera el usuario en si.
         return resultado;
     }

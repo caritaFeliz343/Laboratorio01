@@ -76,7 +76,7 @@ public class Ruleta {
         return saldo;
     }
 
-    public Resultado apostar(ApuestaBase apuesta)
+    public Resultado jugar(ApuestaBase apuesta)
     {
         int monto = apuesta.getMontoApostado();
         if (monto < 1)
@@ -88,9 +88,10 @@ public class Ruleta {
             throw new IllegalArgumentException("El monto de la apuesta no puede ser mayor al saldo");
         }
         int numeroRuleta = girarRuleta();
-        boolean acierto = apuesta.acierta(numeroRuleta, obtenerColor(numeroRuleta));
+        String color = obtenerColor(numeroRuleta);
+        boolean acierto = apuesta.acierta(numeroRuleta, color);
         saldo += modificadorGanarPerder(monto, acierto);
-        Resultado resultado = new Resultado(numeroRuleta, apuesta, esRojo(numeroRuleta), acierto);
+        Resultado resultado = new Resultado(numeroRuleta, apuesta, color.equals("Rojo"), acierto);
         resultados.add(resultado);
         return resultado;
     }
