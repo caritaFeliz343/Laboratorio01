@@ -10,7 +10,7 @@ public abstract class ApuestaBase
         this.montoApostado = montoApostado;
         this.etiquetaApuesta = etiquetaApuesta;
     }
-    public abstract void acierta(int numero, String color);
+    public abstract boolean acierta(int numero, String color);
 
     public int getMontoApostado()
     {
