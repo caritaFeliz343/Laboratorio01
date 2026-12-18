@@ -1,5 +1,7 @@
 package modelo;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Estadisticas {
@@ -8,7 +10,7 @@ public class Estadisticas {
 	private final int victorias;
 	private final double porcentajeVictorias;
 	private final int rachaMaxima;
-	private final TipoApuesta tipoMasJugado;
+	private final String tipoMasJugado;
 
 	public Estadisticas(List<Resultado> resultados) {
 		this.totalJugadas = resultados.size();
@@ -38,7 +40,7 @@ public class Estadisticas {
 		return this.rachaMaxima;
 	}
 
-	public TipoApuesta getTipoMasJugado()
+	public String getTipoMasJugado()
 	{
 		return this.tipoMasJugado;
 	}
@@ -87,27 +89,33 @@ public class Estadisticas {
 		return mejorRacha;
 	}
 
-	private TipoApuesta calcularTipoMasJugado(List<Resultado> resultados)
+	private String calcularTipoMasJugado(List<Resultado> resultados)
 	{
 		if (resultados.isEmpty())
 		{
 			return null;
 		}
-		TipoApuesta[] tiposApuestas = TipoApuesta.values();
-		int[] contadorPorTipo = new int[tiposApuestas.length];
+		List<String> etiquetasApuestas = new ArrayList<>();
 		for (Resultado resultado : resultados)
 		{
-			contadorPorTipo[resultado.getTipo().ordinal()]++; // funciona haciendo [0,0,0,0], donde cada valor es la cantidad de cada enum
+			etiquetasApuestas.add(resultado.getTipoApuesta().getEtiquetaApuesta());
+
+			// A pesar de que ya no funciona con enum, dejo este comentario para fines personales
+			// funciona haciendo [0,0,0,0], donde cada valor es la cantidad de cada enum
 			// Por ejemplo, si se apuesta un rojo, y despues un par, quedaria algo como [1,0,1,0]
 		}
-		int indiceValorMayorConteo = 0;
-		for (int i = 1; i < contadorPorTipo.length; i++)
+		String etiquetaMasJugada = "";
+		int ValorMayorConteo = 0;
+
+		for (String etiqueta : etiquetasApuestas)
 		{
-			if (contadorPorTipo[i] > contadorPorTipo[indiceValorMayorConteo])  // Basicamente si el valor del contador [0,0,0,0] es mayor en i o en 0
+			int conteoPorTipo = Collections.frequency(etiquetasApuestas, etiqueta);
+			if (conteoPorTipo > ValorMayorConteo)
 			{
-				indiceValorMayorConteo = i;
+				ValorMayorConteo = conteoPorTipo;
+				etiquetaMasJugada = etiqueta;
 			}
 		}
-		return tiposApuestas[indiceValorMayorConteo];
+		return etiquetaMasJugada;
 	}
 }

@@ -3,7 +3,6 @@ package vista;
 import controlador.ResultadoController;
 import controlador.RuletaController;
 import modelo.Resultado;
-import modelo.TipoApuesta;
 import javax.swing.*;
 import controlador.SessionController;
 
@@ -27,11 +26,12 @@ public class VentanaRuleta
     private static final int MONTO_MINIMO = 1;
     private static final int MONTO_MAXIMO = 5000;
     private static final int MONTO_PASO = 1;
+    private static final String[] TIPOS_APUESTA = {"Rojo", "Negro", "Par", "Impar"};
 
 
     private final JFrame frame = new JFrame("Ruleta");
 
-    private final JComboBox<TipoApuesta> cboTipoApuesta = new JComboBox<>(TipoApuesta.values());
+    private final JComboBox<String> cboTipoApuesta = new JComboBox<>(TIPOS_APUESTA);
 
     private final JSpinner spinnerMonto = new JSpinner(new SpinnerNumberModel(MONTO_INICIAL, MONTO_MINIMO, MONTO_MAXIMO, MONTO_PASO));
     private final JTextField textFieldBalance = new JTextField("",10);
@@ -67,7 +67,7 @@ public class VentanaRuleta
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
-    private void agregarFila(String texto, int numeroFila,JComboBox<TipoApuesta> cboTipoApuesta)
+    private void agregarFila(String texto, int numeroFila,JComboBox<String> cboTipoApuesta)
     {
         int posicionY = numeroFila * SEPARACION_Y + POS_Y_INICIAL;
         JLabel etiqueta = new JLabel(texto);
@@ -121,7 +121,7 @@ public class VentanaRuleta
     private void girar()
     {
         int monto = (int) spinnerMonto.getValue();
-        TipoApuesta tipo = (TipoApuesta) cboTipoApuesta.getSelectedItem();
+        String tipo = (String) cboTipoApuesta.getSelectedItem();
         try
         {
             Resultado resultado = ruletaController.realizarApuesta(tipo, monto);
